@@ -1,0 +1,361 @@
+Age,Gender,Smoking,Hx Smoking,Hx Radiotherapy,Thyroid Function,Adenopathy,Pathology,Risk,Stage,Response,Recurred
+64,Male,Yes,Yes,Yes,Hyperthyroid,No,Medullary,Intermediate,III,No Response,1
+55,Female,No,No,No,Euthyroid,Yes,Papillary,Low,IV,No Response,1
+50,Female,Yes,Yes,Yes,Euthyroid,Yes,Medullary,Intermediate,III,No Response,1
+70,Female,Yes,Yes,No,Hypothyroid,Yes,Follicular,Low,I,Partial,1
+62,Male,Yes,Yes,Yes,Hypothyroid,Yes,Follicular,Intermediate,I,No Response,1
+61,Female,Yes,Yes,No,Euthyroid,Yes,Anaplastic,Intermediate,II,No Response,0
+65,Male,Yes,No,No,Hyperthyroid,No,Anaplastic,Low,IV,Complete,0
+49,Female,Yes,Yes,Yes,Euthyroid,Yes,Anaplastic,High,III,Complete,0
+38,Female,Yes,No,No,Hypothyroid,No,Follicular,Low,III,Complete,0
+25,Female,Yes,Yes,Yes,Hyperthyroid,Yes,Medullary,Low,II,Complete,0
+34,Female,Yes,Yes,No,Hypothyroid,Yes,Papillary,Low,III,Partial,0
+54,Female,Yes,No,Yes,Hypothyroid,No,Anaplastic,High,II,Partial,0
+54,Female,No,No,Yes,Hypothyroid,No,Anaplastic,Low,I,Complete,0
+55,Female,Yes,No,No,Hypothyroid,Yes,Follicular,Intermediate,II,Partial,0
+37,Female,No,Yes,Yes,Euthyroid,No,Anaplastic,Low,II,Complete,0
+22,Female,Yes,Yes,Yes,Hyperthyroid,No,Medullary,Low,I,Partial,0
+46,Female,Yes,No,No,Euthyroid,No,Follicular,High,III,Partial,0
+36,Female,Yes,Yes,No,Hyperthyroid,No,Follicular,High,II,Complete,0
+38,Female,Yes,No,Yes,Hypothyroid,Yes,Medullary,Low,III,Partial,0
+57,Female,Yes,Yes,Yes,Hyperthyroid,No,Medullary,High,III,Partial,0
+41,Female,No,No,Yes,Hyperthyroid,No,Papillary,Intermediate,IV,Complete,0
+46,Male,Yes,No,Yes,Hypothyroid,No,Medullary,High,I,Partial,0
+50,Female,Yes,Yes,Yes,Euthyroid,Yes,Anaplastic,Low,IV,Complete,1
+59,Male,No,No,No,Hyperthyroid,No,Anaplastic,Low,II,No Response,0
+70,Female,Yes,No,Yes,Hypothyroid,No,Follicular,High,I,Partial,1
+39,Female,Yes,Yes,Yes,Euthyroid,No,Anaplastic,Intermediate,I,Complete,0
+28,Female,Yes,No,Yes,Hyperthyroid,No,Follicular,Intermediate,II,No Response,0
+59,Male,Yes,Yes,No,Hyperthyroid,Yes,Papillary,Low,II,Partial,0
+54,Female,Yes,No,No,Hypothyroid,Yes,Follicular,Low,IV,No Response,0
+62,Male,Yes,No,Yes,Hyperthyroid,Yes,Papillary,Intermediate,IV,No Response,1
+52,Female,No,No,No,Euthyroid,Yes,Papillary,High,I,Complete,0
+49,Female,Yes,No,No,Euthyroid,No,Medullary,Low,I,Complete,0
+57,Female,Yes,No,Yes,Hyperthyroid,No,Follicular,Low,IV,No Response,0
+13,Female,Yes,No,No,Hypothyroid,No,Medullary,Intermediate,III,No Response,0
+47,Female,Yes,Yes,No,Hyperthyroid,No,Medullary,High,IV,Complete,0
+57,Male,Yes,Yes,No,Hypothyroid,No,Follicular,Intermediate,III,No Response,0
+21,Female,No,Yes,No,Euthyroid,No,Medullary,High,II,Partial,0
+52,Female,Yes,Yes,Yes,Hyperthyroid,Yes,Follicular,Intermediate,IV,Complete,0
+45,Female,No,Yes,Yes,Hypothyroid,Yes,Anaplastic,Low,I,No Response,0
+48,Male,No,No,Yes,Hyperthyroid,No,Anaplastic,High,I,No Response,0
+45,Female,Yes,Yes,Yes,Hyperthyroid,No,Papillary,Low,IV,Partial,0
+34,Female,No,No,No,Hyperthyroid,No,Anaplastic,Intermediate,III,Partial,0
+35,Female,No,No,No,Euthyroid,Yes,Follicular,Low,I,Complete,0
+22,Female,No,No,Yes,Hypothyroid,No,Papillary,Intermediate,IV,Partial,0
+23,Female,Yes,No,Yes,Hyperthyroid,Yes,Anaplastic,Intermediate,I,Partial,0
+14,Male,No,No,No,Hyperthyroid,No,Medullary,Intermediate,IV,No Response,0
+47,Female,No,No,No,Hyperthyroid,Yes,Follicular,High,I,Complete,0
+68,Male,Yes,No,No,Hyperthyroid,No,Anaplastic,Intermediate,I,Complete,0
+50,Female,No,Yes,Yes,Hyperthyroid,No,Papillary,Low,I,Complete,0
+66,Female,No,Yes,Yes,Hypothyroid,No,Anaplastic,Low,II,No Response,1
+49,Female,Yes,No,Yes,Euthyroid,Yes,Follicular,Intermediate,I,Partial,0
+53,Female,No,Yes,No,Hypothyroid,Yes,Medullary,High,III,No Response,0
+59,Female,No,Yes,Yes,Hypothyroid,No,Papillary,Intermediate,III,Complete,0
+51,Female,Yes,No,Yes,Hyperthyroid,No,Follicular,Intermediate,II,Complete,1
+60,Female,Yes,Yes,No,Euthyroid,Yes,Papillary,Low,III,No Response,0
+55,Female,Yes,No,Yes,Euthyroid,Yes,Anaplastic,Low,III,Complete,0
+43,Female,Yes,Yes,Yes,Hypothyroid,No,Medullary,Low,III,Complete,0
+51,Female,Yes,No,Yes,Hyperthyroid,No,Papillary,Low,IV,Partial,0
+47,Female,Yes,No,No,Euthyroid,No,Anaplastic,Low,I,Complete,0
+38,Female,Yes,Yes,No,Hypothyroid,No,Medullary,Intermediate,II,No Response,0
+62,Female,Yes,Yes,No,Hypothyroid,Yes,Medullary,Low,IV,Partial,0
+63,Female,Yes,No,No,Hypothyroid,Yes,Papillary,Intermediate,III,No Response,0
+21,Female,Yes,Yes,No,Hypothyroid,No,Anaplastic,High,III,No Response,0
+30,Female,No,Yes,No,Hyperthyroid,No,Medullary,High,I,Complete,0
+53,Female,No,No,No,Hypothyroid,Yes,Anaplastic,Low,III,No Response,0
+16,Female,Yes,No,No,Hypothyroid,No,Medullary,Low,IV,No Response,0
+66,Female,No,Yes,No,Euthyroid,No,Medullary,Intermediate,I,Partial,0
+70,Male,Yes,No,No,Hypothyroid,Yes,Papillary,Low,III,Complete,0
+51,Female,Yes,Yes,No,Hyperthyroid,No,Anaplastic,High,I,Complete,0
+53,Female,No,No,No,Hyperthyroid,Yes,Papillary,Intermediate,II,Partial,0
+47,Male,Yes,No,No,Hypothyroid,Yes,Follicular,Low,II,No Response,0
+62,Male,Yes,No,Yes,Euthyroid,Yes,Anaplastic,Intermediate,I,Complete,0
+54,Female,Yes,Yes,No,Hypothyroid,Yes,Papillary,Intermediate,III,Partial,0
+60,Male,No,Yes,No,Hypothyroid,No,Follicular,High,II,Complete,0
+30,Female,Yes,Yes,No,Hyperthyroid,Yes,Medullary,Low,IV,Partial,0
+37,Female,Yes,Yes,Yes,Euthyroid,No,Follicular,High,I,Partial,0
+23,Female,Yes,No,No,Hypothyroid,No,Papillary,High,IV,Complete,0
+61,Male,Yes,No,No,Euthyroid,No,Follicular,Intermediate,III,Partial,0
+41,Female,Yes,No,No,Hypothyroid,No,Follicular,Low,IV,No Response,0
+16,Female,Yes,No,Yes,Hypothyroid,Yes,Medullary,Low,III,Complete,0
+60,Female,No,No,No,Hypothyroid,No,Anaplastic,High,III,No Response,0
+29,Female,Yes,No,No,Hypothyroid,No,Papillary,High,IV,Complete,0
+45,Female,Yes,Yes,No,Euthyroid,No,Anaplastic,High,I,Complete,0
+58,Male,No,Yes,No,Hyperthyroid,No,Anaplastic,Intermediate,IV,Complete,0
+33,Female,No,No,No,Hypothyroid,Yes,Follicular,High,IV,No Response,0
+74,Male,No,Yes,Yes,Hyperthyroid,No,Medullary,High,III,Complete,0
+52,Female,Yes,No,Yes,Hypothyroid,Yes,Anaplastic,Intermediate,IV,No Response,0
+52,Female,Yes,No,Yes,Hyperthyroid,No,Follicular,Low,III,No Response,0
+18,Female,Yes,No,No,Hypothyroid,Yes,Medullary,Low,IV,No Response,0
+39,Female,Yes,Yes,No,Euthyroid,Yes,Papillary,High,IV,No Response,0
+63,Female,No,Yes,No,Hypothyroid,Yes,Medullary,Low,I,Partial,0
+33,Female,Yes,Yes,Yes,Hypothyroid,Yes,Anaplastic,Intermediate,III,Partial,0
+62,Female,Yes,Yes,No,Hyperthyroid,Yes,Anaplastic,High,I,Complete,0
+35,Female,No,Yes,Yes,Euthyroid,Yes,Anaplastic,High,IV,Partial,0
+22,Female,No,Yes,No,Euthyroid,No,Follicular,Low,IV,Partial,0
+54,Female,Yes,Yes,Yes,Hyperthyroid,No,Papillary,High,III,Partial,0
+60,Male,Yes,Yes,Yes,Hyperthyroid,Yes,Follicular,Intermediate,III,No Response,1
+51,Female,No,Yes,No,Hyperthyroid,No,Papillary,High,II,Complete,0
+31,Female,Yes,Yes,Yes,Euthyroid,Yes,Follicular,Intermediate,III,No Response,0
+64,Female,No,Yes,No,Euthyroid,No,Papillary,Intermediate,IV,No Response,0
+61,Female,Yes,Yes,Yes,Hyperthyroid,No,Anaplastic,Low,I,Complete,0
+31,Female,No,Yes,No,Euthyroid,No,Follicular,Low,IV,Partial,0
+53,Female,No,No,Yes,Euthyroid,No,Anaplastic,High,II,No Response,0
+48,Female,No,Yes,Yes,Hyperthyroid,Yes,Anaplastic,Intermediate,IV,Partial,0
+59,Male,No,Yes,No,Hyperthyroid,No,Anaplastic,High,II,No Response,0
+60,Female,No,Yes,Yes,Hyperthyroid,No,Medullary,High,III,No Response,0
+20,Male,No,No,No,Euthyroid,No,Papillary,Intermediate,III,No Response,0
+33,Female,Yes,Yes,Yes,Hypothyroid,No,Follicular,High,III,Partial,0
+54,Male,No,No,No,Euthyroid,No,Follicular,Intermediate,III,No Response,1
+13,Female,No,Yes,No,Euthyroid,No,Follicular,Intermediate,III,Partial,0
+56,Female,Yes,Yes,Yes,Hyperthyroid,Yes,Medullary,High,III,Partial,0
+57,Male,No,No,No,Euthyroid,Yes,Anaplastic,High,IV,Partial,1
+47,Female,Yes,Yes,Yes,Hypothyroid,Yes,Follicular,High,II,Partial,0
+47,Female,Yes,No,No,Hypothyroid,No,Follicular,Low,IV,No Response,0
+58,Female,No,No,No,Euthyroid,No,Anaplastic,High,II,No Response,0
+60,Female,Yes,Yes,Yes,Hyperthyroid,Yes,Follicular,High,I,Partial,0
+40,Female,No,Yes,No,Hypothyroid,No,Follicular,Intermediate,II,Complete,1
+47,Female,Yes,No,No,Euthyroid,No,Medullary,High,II,Complete,0
+44,Female,No,No,Yes,Euthyroid,Yes,Follicular,High,IV,Complete,0
+46,Female,Yes,No,No,Hyperthyroid,No,Medullary,Low,I,No Response,0
+50,Female,Yes,No,Yes,Hyperthyroid,No,Papillary,High,II,Complete,0
+48,Male,Yes,No,No,Hyperthyroid,No,Medullary,Intermediate,IV,Complete,0
+54,Female,Yes,No,Yes,Hyperthyroid,No,Follicular,Intermediate,I,Complete,1
+50,Female,Yes,Yes,Yes,Hypothyroid,Yes,Medullary,Intermediate,I,Partial,0
+33,Female,Yes,Yes,Yes,Hypothyroid,No,Papillary,High,III,Complete,0
+43,Female,Yes,Yes,No,Hypothyroid,Yes,Medullary,High,IV,Partial,1
+48,Male,Yes,Yes,No,Euthyroid,No,Papillary,High,III,No Response,0
+62,Female,No,Yes,No,Hyperthyroid,No,Anaplastic,Intermediate,III,Complete,0
+46,Female,No,No,Yes,Euthyroid,No,Follicular,Low,I,No Response,0
+51,Female,Yes,Yes,No,Euthyroid,No,Anaplastic,Low,III,Complete,0
+33,Female,No,No,No,Euthyroid,Yes,Anaplastic,Low,I,Partial,0
+42,Female,No,No,No,Hyperthyroid,No,Medullary,Low,IV,Complete,0
+52,Male,Yes,Yes,Yes,Hypothyroid,Yes,Follicular,High,IV,No Response,0
+41,Female,Yes,Yes,Yes,Euthyroid,No,Follicular,High,II,Partial,0
+52,Female,No,No,Yes,Hyperthyroid,Yes,Papillary,High,IV,Complete,0
+72,Female,No,Yes,No,Hyperthyroid,No,Medullary,High,II,No Response,0
+28,Female,No,No,Yes,Euthyroid,No,Medullary,Low,III,No Response,0
+33,Female,Yes,No,No,Hypothyroid,Yes,Anaplastic,High,I,Partial,0
+73,Female,Yes,No,Yes,Hyperthyroid,No,Medullary,Intermediate,III,Complete,0
+62,Female,Yes,No,Yes,Hyperthyroid,Yes,Papillary,Intermediate,IV,Complete,0
+60,Female,Yes,No,Yes,Euthyroid,Yes,Papillary,High,IV,No Response,0
+60,Male,No,Yes,Yes,Euthyroid,Yes,Anaplastic,Intermediate,I,Complete,0
+22,Female,Yes,No,No,Euthyroid,Yes,Follicular,Low,I,Partial,0
+60,Male,Yes,Yes,Yes,Hyperthyroid,Yes,Papillary,Intermediate,III,Partial,0
+47,Female,Yes,No,Yes,Euthyroid,Yes,Medullary,Low,II,No Response,0
+57,Female,No,Yes,No,Hypothyroid,No,Medullary,Intermediate,II,Complete,0
+54,Female,No,No,No,Hypothyroid,Yes,Anaplastic,Intermediate,III,Complete,0
+24,Female,Yes,Yes,No,Hypothyroid,No,Anaplastic,Low,II,Complete,0
+59,Female,No,No,Yes,Hypothyroid,No,Anaplastic,Low,II,Partial,0
+43,Male,Yes,No,Yes,Hyperthyroid,Yes,Papillary,Low,IV,Partial,0
+34,Female,Yes,Yes,Yes,Hypothyroid,Yes,Medullary,Low,I,No Response,0
+55,Female,No,Yes,Yes,Hyperthyroid,No,Anaplastic,High,IV,Partial,0
+43,Male,Yes,No,No,Hypothyroid,Yes,Papillary,High,IV,Complete,0
+55,Female,Yes,No,Yes,Hypothyroid,No,Medullary,Low,II,No Response,0
+65,Female,Yes,Yes,No,Euthyroid,No,Anaplastic,Low,II,No Response,0
+33,Female,No,Yes,No,Hypothyroid,Yes,Anaplastic,High,I,Partial,0
+66,Male,No,No,Yes,Hypothyroid,Yes,Medullary,High,III,Partial,1
+41,Male,Yes,No,No,Hyperthyroid,Yes,Anaplastic,Low,III,Partial,0
+15,Female,Yes,Yes,No,Hyperthyroid,No,Papillary,Intermediate,III,Complete,0
+32,Female,Yes,No,Yes,Euthyroid,Yes,Follicular,High,III,No Response,0
+32,Female,No,No,Yes,Euthyroid,No,Papillary,Intermediate,I,Complete,0
+55,Female,No,Yes,No,Hyperthyroid,Yes,Medullary,Intermediate,I,No Response,1
+62,Female,No,Yes,No,Hypothyroid,No,Anaplastic,Intermediate,IV,No Response,0
+53,Male,No,No,No,Euthyroid,No,Follicular,Intermediate,II,Partial,0
+26,Female,Yes,No,No,Hyperthyroid,No,Follicular,Intermediate,III,Partial,0
+30,Male,Yes,Yes,Yes,Hyperthyroid,Yes,Papillary,Intermediate,II,Complete,0
+57,Female,No,Yes,Yes,Hypothyroid,Yes,Follicular,High,III,Complete,0
+68,Female,Yes,No,No,Hypothyroid,No,Medullary,High,IV,Partial,1
+56,Male,No,Yes,Yes,Hyperthyroid,Yes,Papillary,High,I,Partial,1
+31,Female,No,No,No,Hypothyroid,No,Follicular,Low,I,Complete,0
+61,Male,No,Yes,No,Hyperthyroid,No,Follicular,High,II,Complete,0
+69,Female,Yes,No,Yes,Hypothyroid,Yes,Medullary,Intermediate,III,No Response,0
+15,Male,No,No,No,Hyperthyroid,No,Follicular,Low,III,Partial,0
+58,Female,No,Yes,Yes,Hypothyroid,No,Follicular,High,I,Partial,0
+26,Female,Yes,Yes,Yes,Hypothyroid,No,Papillary,High,II,Complete,0
+a,Female,No,No,No,Euthyroid,No,Anaplastic,Low,I,Partial,0
+35,Male,No,Yes,Yes,Hyperthyroid,Yes,Medullary,Intermediate,II,No Response,1
+39,Female,Yes,No,Yes,Hypothyroid,No,Medullary,Low,I,No Response,0
+29,Female,No,Yes,Yes,Hypothyroid,No,Follicular,Low,II,Complete,0
+27,Female,Yes,Yes,Yes,Euthyroid,No,Medullary,Intermediate,III,Partial,0
+34,Female,Yes,Yes,No,Hypothyroid,No,Papillary,Low,IV,Partial,0
+30,Male,No,No,Yes,Hypothyroid,No,Anaplastic,High,II,Complete,0
+32,Female,No,Yes,No,Hypothyroid,Yes,Medullary,High,I,No Response,0
+60,Female,Yes,Yes,No,Hypothyroid,Yes,Anaplastic,Intermediate,I,Partial,0
+64,Female,Yes,No,Yes,Euthyroid,No,Follicular,High,I,Complete,1
+19,Female,Yes,Yes,No,Euthyroid,Yes,Follicular,Low,IV,Partial,0
+32,Female,No,No,Yes,Hyperthyroid,Yes,Papillary,Low,IV,Partial,0
+58,Male,Yes,No,Yes,Hyperthyroid,No,Anaplastic,High,I,Partial,1
+30,Female,No,Yes,Yes,Hyperthyroid,Yes,Follicular,Low,IV,No Response,0
+45,Female,Yes,Yes,No,Hypothyroid,Yes,Anaplastic,Intermediate,I,Partial,0
+50,Female,No,No,Yes,Hyperthyroid,No,Medullary,Low,II,Partial,0
+35,Female,No,No,No,Hypothyroid,No,Papillary,Intermediate,IV,Partial,0
+40,Female,Yes,No,No,Euthyroid,No,Medullary,High,II,Partial,0
+30,Male,No,No,Yes,Hypothyroid,No,Medullary,Intermediate,II,Complete,0
+52,Female,Yes,No,No,Hypothyroid,No,Follicular,Intermediate,III,Complete,0
+71,Female,Yes,Yes,Yes,Euthyroid,No,Anaplastic,Low,IV,Partial,0
+28,Female,Yes,No,Yes,Hyperthyroid,Yes,Anaplastic,Low,IV,Partial,0
+43,Female,Yes,No,Yes,Euthyroid,Yes,Anaplastic,Intermediate,I,No Response,0
+55,Female,Yes,Yes,Yes,Euthyroid,No,Papillary,Low,I,No Response,0
+36,Male,Yes,No,No,Hyperthyroid,Yes,Anaplastic,Intermediate,II,No Response,0
+37,Female,No,Yes,Yes,Hyperthyroid,Yes,Medullary,Intermediate,III,Complete,0
+57,Female,No,No,Yes,Hypothyroid,Yes,Follicular,Intermediate,I,Complete,0
+62,Male,Yes,No,No,Euthyroid,Yes,Papillary,Low,III,No Response,0
+60,Male,No,No,Yes,Euthyroid,Yes,Anaplastic,High,III,Complete,0
+60,Female,Yes,Yes,Yes,Euthyroid,No,Papillary,Low,III,No Response,0
+35,Female,No,Yes,Yes,Hyperthyroid,No,Follicular,Intermediate,IV,No Response,0
+26,Male,No,Yes,No,Hyperthyroid,No,Anaplastic,Intermediate,II,Complete,0
+24,Female,No,Yes,Yes,Euthyroid,No,Anaplastic,Intermediate,III,No Response,0
+25,Female,Yes,Yes,Yes,Hypothyroid,No,Papillary,High,IV,Complete,0
+41,Male,Yes,No,No,Hypothyroid,No,Follicular,Low,I,Partial,1
+22,Female,Yes,No,No,Euthyroid,Yes,Follicular,Intermediate,III,Complete,0
+31,Female,No,Yes,No,Hypothyroid,Yes,Papillary,Intermediate,I,Partial,0
+23,Female,Yes,No,Yes,Hypothyroid,No,Papillary,Low,I,Partial,0
+57,Female,Yes,Yes,Yes,Hypothyroid,Yes,Papillary,High,IV,Complete,0
+29,Male,Yes,Yes,Yes,Euthyroid,Yes,Papillary,High,III,Complete,0
+63,Female,Yes,Yes,Yes,Euthyroid,No,Medullary,Intermediate,I,Partial,0
+36,Female,Yes,No,No,Hypothyroid,Yes,Follicular,Intermediate,I,No Response,0
+35,Female,Yes,No,Yes,Hypothyroid,No,Anaplastic,High,IV,Partial,0
+51,Male,No,No,No,Hypothyroid,No,Medullary,Intermediate,III,Complete,0
+63,Female,No,No,No,Hypothyroid,No,Follicular,Intermediate,IV,Partial,0
+21,Female,Yes,Yes,No,Euthyroid,Yes,Medullary,Intermediate,III,Complete,0
+44,Female,Yes,Yes,No,Hyperthyroid,No,Papillary,High,II,Partial,0
+66,Female,No,No,Yes,Hypothyroid,No,Papillary,High,III,Partial,0
+52,Female,No,Yes,Yes,Hyperthyroid,Yes,Anaplastic,Low,II,Complete,0
+46,Male,No,Yes,Yes,Hyperthyroid,Yes,Anaplastic,High,I,No Response,0
+38,Female,No,Yes,Yes,Euthyroid,No,Follicular,Low,III,Complete,0
+64,Male,No,No,No,Euthyroid,No,Medullary,High,IV,No Response,0
+41,Female,No,Yes,Yes,Hyperthyroid,No,Anaplastic,High,IV,Partial,0
+51,Female,Yes,No,Yes,Hyperthyroid,No,Papillary,High,II,Complete,0
+28,Female,No,No,Yes,Euthyroid,Yes,Papillary,Intermediate,IV,Complete,0
+46,Male,Yes,No,Yes,Hypothyroid,Yes,Papillary,High,III,Complete,1
+47,Male,Yes,Yes,No,Hypothyroid,Yes,Follicular,High,IV,No Response,0
+54,Female,No,No,Yes,Hyperthyroid,No,Anaplastic,Low,III,Partial,0
+39,Male,No,Yes,Yes,Hypothyroid,No,Medullary,Low,II,Partial,0
+31,Female,Yes,Yes,No,Hyperthyroid,Yes,Medullary,Low,IV,Partial,0
+50,Female,Yes,No,No,Hyperthyroid,No,Medullary,Intermediate,IV,Complete,0
+61,Female,Yes,Yes,No,Euthyroid,Yes,Follicular,Low,III,Complete,0
+57,Female,No,Yes,Yes,Euthyroid,Yes,Follicular,High,II,No Response,0
+64,Male,Yes,No,No,Hyperthyroid,Yes,Follicular,Low,III,No Response,1
+37,Male,No,Yes,Yes,Hyperthyroid,Yes,Papillary,Intermediate,III,Complete,1
+50,Male,No,No,No,Hypothyroid,No,Anaplastic,Low,IV,Partial,0
+76,Female,No,No,Yes,Hyperthyroid,Yes,Anaplastic,Intermediate,I,No Response,0
+35,Female,Yes,Yes,Yes,Hyperthyroid,No,Anaplastic,Intermediate,III,No Response,0
+53,Female,Yes,No,No,Euthyroid,Yes,Follicular,Low,I,Complete,0
+24,Female,No,No,No,Hypothyroid,Yes,Follicular,High,III,Partial,0
+60,Male,Yes,Yes,Yes,Euthyroid,Yes,Follicular,Intermediate,III,Complete,0
+36,Female,No,Yes,Yes,Hypothyroid,Yes,Papillary,Intermediate,IV,Complete,0
+73,Male,No,No,No,Hypothyroid,No,Medullary,High,III,Partial,0
+26,Female,No,No,Yes,Euthyroid,Yes,Follicular,Low,II,No Response,0
+23,Female,No,No,No,Hyperthyroid,No,Medullary,Intermediate,II,Partial,0
+34,Female,Yes,No,No,Hyperthyroid,No,Anaplastic,Intermediate,IV,Complete,0
+29,Female,No,Yes,Yes,Euthyroid,Yes,Follicular,Intermediate,IV,No Response,0
+38,Female,No,Yes,Yes,Hypothyroid,Yes,Medullary,Intermediate,I,Partial,0
+60,Female,No,No,Yes,Euthyroid,No,Follicular,High,II,Partial,0
+64,Female,Yes,No,No,Hypothyroid,Yes,Medullary,Intermediate,I,Complete,0
+25,Female,No,No,No,Hypothyroid,No,Papillary,Low,II,Partial,0
+28,Female,Yes,Yes,Yes,Euthyroid,Yes,Anaplastic,High,II,No Response,0
+50,Male,No,No,No,Hypothyroid,Yes,Anaplastic,Intermediate,II,No Response,0
+61,Female,Yes,Yes,No,Hypothyroid,Yes,Follicular,Low,III,Partial,1
+60,Male,No,Yes,Yes,Hyperthyroid,No,Follicular,Low,I,No Response,1
+13,Female,No,Yes,No,Euthyroid,Yes,Papillary,Low,III,No Response,0
+62,Male,Yes,No,No,Hyperthyroid,No,Papillary,High,I,Complete,0
+53,Female,No,No,No,Euthyroid,No,Medullary,High,I,No Response,0
+45,Female,No,No,Yes,Euthyroid,Yes,Medullary,High,I,Complete,0
+71,Female,No,No,No,Hyperthyroid,No,Follicular,High,III,Partial,0
+54,Female,No,Yes,Yes,Euthyroid,Yes,Anaplastic,Intermediate,I,Partial,0
+64,Female,Yes,No,No,Hypothyroid,Yes,Medullary,Intermediate,III,Complete,0
+78,Male,Yes,Yes,Yes,Hypothyroid,No,Medullary,High,III,Complete,1
+53,Male,No,Yes,No,Hyperthyroid,Yes,Anaplastic,Low,III,No Response,0
+64,Female,No,Yes,Yes,Hyperthyroid,Yes,Papillary,High,IV,Partial,0
+41,Male,No,No,Yes,Euthyroid,Yes,Follicular,High,II,No Response,0
+43,Male,No,No,Yes,Euthyroid,Yes,Papillary,Low,I,No Response,1
+33,Female,Yes,Yes,No,Euthyroid,Yes,Anaplastic,Intermediate,I,No Response,0
+63,Female,Yes,No,No,Euthyroid,Yes,Follicular,Intermediate,I,Complete,0
+37,Female,Yes,Yes,No,Hypothyroid,No,Medullary,High,I,Complete,0
+38,Female,No,No,No,Hypothyroid,Yes,Medullary,Low,III,Partial,0
+52,Female,Yes,No,Yes,Euthyroid,No,Papillary,Intermediate,III,No Response,0
+51,Female,No,No,No,Hyperthyroid,No,Anaplastic,Intermediate,III,Partial,0
+56,Male,No,Yes,No,Hyperthyroid,Yes,Anaplastic,High,III,No Response,0
+53,Female,Yes,Yes,No,Hypothyroid,No,Follicular,Low,II,No Response,0
+61,Female,No,Yes,Yes,Euthyroid,No,Anaplastic,Intermediate,IV,Complete,0
+47,Female,No,Yes,No,Euthyroid,Yes,Follicular,Low,II,Partial,0
+56,Male,No,Yes,Yes,Hyperthyroid,No,Papillary,High,II,Partial,0
+43,Male,Yes,No,Yes,Hyperthyroid,Yes,Medullary,High,III,Partial,0
+60,Female,No,Yes,No,Euthyroid,No,Medullary,Intermediate,II,No Response,0
+39,Female,No,No,No,Hypothyroid,Yes,Papillary,Intermediate,II,Complete,0
+61,Female,Yes,No,Yes,Hyperthyroid,Yes,Anaplastic,Intermediate,III,Complete,0
+28,Female,Yes,Yes,No,Hyperthyroid,Yes,Follicular,High,I,Partial,0
+42,Female,No,Yes,Yes,Euthyroid,Yes,Anaplastic,Low,I,Complete,0
+69,Female,No,Yes,No,Hypothyroid,Yes,Medullary,Low,I,No Response,1
+89,Female,No,Yes,No,Hypothyroid,Yes,Follicular,Low,II,Partial,0
+48,Male,No,Yes,Yes,Hyperthyroid,Yes,Papillary,Low,I,Partial,0
+51,Male,Yes,Yes,No,Hypothyroid,Yes,Medullary,High,II,No Response,0
+41,Female,Yes,Yes,Yes,Euthyroid,Yes,Papillary,Low,III,Complete,0
+53,Male,No,Yes,No,Hyperthyroid,Yes,Papillary,High,II,No Response,0
+8,Male,No,Yes,Yes,Hypothyroid,Yes,Papillary,Intermediate,I,Partial,0
+41,Female,No,No,No,Euthyroid,No,Follicular,Low,I,Complete,0
+33,Female,Yes,Yes,No,Hypothyroid,No,Papillary,Intermediate,II,Partial,0
+67,Female,No,Yes,Yes,Euthyroid,Yes,Medullary,Intermediate,III,Partial,0
+14,Female,No,No,No,Euthyroid,No,Anaplastic,Low,III,Complete,0
+43,Female,No,Yes,Yes,Hypothyroid,No,Medullary,Intermediate,IV,No Response,0
+45,Female,Yes,No,Yes,Hyperthyroid,No,Papillary,Intermediate,I,No Response,0
+38,Male,No,Yes,Yes,Euthyroid,Yes,Follicular,Intermediate,III,Complete,0
+41,Male,No,No,No,Euthyroid,No,Follicular,High,I,Complete,0
+25,Female,Yes,Yes,Yes,Hyperthyroid,No,Medullary,High,II,No Response,0
+59,Female,No,Yes,Yes,Hyperthyroid,No,Follicular,High,IV,Complete,0
+77,Female,No,Yes,No,Hypothyroid,No,Papillary,Intermediate,IV,No Response,0
+47,Female,No,Yes,No,Hyperthyroid,Yes,Papillary,Low,II,No Response,0
+71,Female,Yes,No,Yes,Euthyroid,No,Anaplastic,Intermediate,III,Partial,0
+75,Male,Yes,Yes,Yes,Hyperthyroid,No,Papillary,Intermediate,II,No Response,0
+54,Female,Yes,No,No,Euthyroid,No,Papillary,High,III,Complete,0
+55,Male,No,Yes,No,Hyperthyroid,Yes,Anaplastic,Intermediate,I,Complete,0
+42,Female,No,Yes,No,Euthyroid,No,Medullary,Low,III,No Response,0
+66,Female,No,Yes,No,Euthyroid,No,Follicular,High,I,No Response,1
+37,Female,Yes,No,No,Hyperthyroid,No,Follicular,Intermediate,II,Complete,0
+54,Female,No,No,No,Hypothyroid,No,Medullary,High,II,Partial,0
+53,Female,No,No,No,Euthyroid,Yes,Anaplastic,High,IV,Complete,0
+55,Female,Yes,Yes,Yes,Euthyroid,Yes,Anaplastic,Low,IV,No Response,1
+54,Female,Yes,Yes,No,Euthyroid,No,Follicular,High,IV,Partial,0
+58,Female,No,No,No,Euthyroid,No,Follicular,Intermediate,III,Partial,0
+70,Female,No,No,Yes,Hyperthyroid,Yes,Follicular,High,IV,Partial,0
+34,Female,Yes,Yes,Yes,Euthyroid,No,Medullary,Low,III,No Response,0
+63,Female,No,No,No,Hypothyroid,No,Anaplastic,High,II,Partial,0
+48,Female,No,Yes,Yes,Euthyroid,No,Papillary,Intermediate,II,Complete,0
+25,Female,Yes,Yes,No,Hypothyroid,Yes,Follicular,Low,II,Partial,0
+29,Female,No,Yes,No,Hypothyroid,Yes,Follicular,High,I,No Response,0
+36,Female,Yes,No,Yes,Hyperthyroid,Yes,Anaplastic,High,III,Partial,0
+66,Female,No,Yes,No,Hypothyroid,Yes,Papillary,High,III,Complete,0
+48,Male,Yes,Yes,No,Hyperthyroid,Yes,Papillary,High,IV,Complete,0
+63,Male,No,No,No,Euthyroid,Yes,Papillary,Intermediate,IV,Complete,1
+42,Female,Yes,No,Yes,Euthyroid,Yes,Anaplastic,Intermediate,IV,Complete,0
+51,Female,Yes,Yes,Yes,Euthyroid,No,Papillary,Low,IV,No Response,0
+59,Female,No,No,No,Hyperthyroid,Yes,Papillary,Low,IV,Complete,0
+68,Female,Yes,Yes,No,Euthyroid,No,Papillary,Intermediate,I,No Response,0
+27,Female,No,Yes,No,Hyperthyroid,Yes,Medullary,Intermediate,II,Complete,0
+36,Male,Yes,No,No,Hypothyroid,Yes,Papillary,Low,III,No Response,0
+38,Female,Yes,Yes,No,Hyperthyroid,No,Follicular,Low,IV,Partial,0
+49,Female,Yes,Yes,Yes,Hypothyroid,No,Anaplastic,Intermediate,IV,No Response,0
+40,Female,No,No,No,Hypothyroid,Yes,Anaplastic,Low,III,No Response,0
+68,Male,No,No,No,Hyperthyroid,Yes,Papillary,High,I,Complete,0
+89,Male,Yes,Yes,No,Hyperthyroid,No,Papillary,Intermediate,III,No Response,0
+71,Female,No,Yes,No,Hypothyroid,No,Anaplastic,High,III,Partial,0
+54,Female,Yes,No,Yes,Hypothyroid,No,Papillary,Low,III,Partial,0
+63,Female,No,Yes,Yes,Hypothyroid,No,Medullary,Low,IV,No Response,0
+67,Female,Yes,No,No,Hypothyroid,No,Anaplastic,Low,III,No Response,0
+28,Female,Yes,Yes,Yes,Hyperthyroid,Yes,Follicular,Low,IV,No Response,0
+42,Female,No,No,No,Hypothyroid,No,Follicular,Intermediate,IV,No Response,0
+58,Male,No,No,Yes,Hyperthyroid,Yes,Anaplastic,Low,IV,Partial,0
+56,Female,No,Yes,Yes,Euthyroid,Yes,Medullary,High,II,Complete,0
+24,Male,Yes,Yes,Yes,Euthyroid,Yes,Medullary,High,III,Complete,0
+32,Female,Yes,Yes,No,Hyperthyroid,Yes,Follicular,Low,IV,No Response,0
+44,Female,Yes,Yes,Yes,Hyperthyroid,No,Anaplastic,High,I,Complete,0
+36,Female,No,No,Yes,Euthyroid,No,Papillary,High,II,Complete,0
+79,Male,No,Yes,Yes,Hypothyroid,Yes,Follicular,High,IV,Complete,0
+64,Female,Yes,No,No,Euthyroid,No,Medullary,Low,III,Complete,0
+37,Female,Yes,No,No,Hypothyroid,No,Follicular,High,IV,No Response,0
+63,Male,Yes,No,No,Hyperthyroid,No,Anaplastic,Intermediate,III,Complete,0
+25,Female,Yes,Yes,No,Hyperthyroid,No,Anaplastic,Intermediate,III,No Response,0
+57,Female,No,No,No,Hypothyroid,Yes,Papillary,High,II,No Response,0
+53,Female,No,Yes,No,Euthyroid,Yes,Anaplastic,High,III,Complete,0
