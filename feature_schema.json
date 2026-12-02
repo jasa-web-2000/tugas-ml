@@ -1,0 +1,75 @@
+{
+  "model_name": "Gaussian Naive Bayes",
+  "features": [
+    "Age",
+    "Gender",
+    "Smoking",
+    "Hx Smoking",
+    "Hx Radiotherapy",
+    "Thyroid Function",
+    "Adenopathy",
+    "Pathology",
+    "Risk",
+    "Stage"
+  ],
+  "numeric_features": [
+    "Age"
+  ],
+  "categorical_features": [
+    "Gender",
+    "Smoking",
+    "Hx Smoking",
+    "Hx Radiotherapy",
+    "Thyroid Function",
+    "Adenopathy",
+    "Pathology",
+    "Risk",
+    "Stage"
+  ],
+  "categories": {
+    "Gender": [
+      "Female",
+      "Male"
+    ],
+    "Smoking": [
+      "No",
+      "Yes"
+    ],
+    "Hx Smoking": [
+      "No",
+      "Yes"
+    ],
+    "Hx Radiotherapy": [
+      "No",
+      "Yes"
+    ],
+    "Thyroid Function": [
+      "Euthyroid",
+      "Hyperthyroid",
+      "Hypothyroid"
+    ],
+    "Adenopathy": [
+      "No",
+      "Yes"
+    ],
+    "Pathology": [
+      "Anaplastic",
+      "Follicular",
+      "Medullary",
+      "Papillary"
+    ],
+    "Risk": [
+      "High",
+      "Intermediate",
+      "Low"
+    ],
+    "Stage": [
+      "I",
+      "II",
+      "III",
+      "IV"
+    ]
+  },
+  "age_min": 8,
+  "age_max": 89
+}
