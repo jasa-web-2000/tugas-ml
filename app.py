@@ -28,8 +28,8 @@ st.caption("Demo machine learning untuk pembelajaran — bukan alat diagnosis me
 
 @st.cache_resource
 def load_artifacts():
-    model = joblib.load("best_thyroid_pipeline.joblib")
-    with open("feature_schema.json", "r", encoding="utf-8") as f:
+    model = joblib.load(BASE_DIR / "best_thyroid_pipeline.joblib")
+    with open(BASE_DIR / "feature_schema.json", "r", encoding="utf-8") as f:
         schema = json.load(f)
     return model, schema
 
