@@ -3,6 +3,25 @@ import joblib
 import pandas as pd
 import streamlit as st
 
+import os
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent
+
+st.write("### DEBUG FILE")
+st.write("Lokasi app.py:", str(BASE_DIR))
+st.write("Daftar file:", os.listdir(BASE_DIR))
+
+st.write(
+    "Model tersedia:",
+    (BASE_DIR / "best_thyroid_pipeline.joblib").exists()
+)
+
+st.write(
+    "Schema tersedia:",
+    (BASE_DIR / "feature_schema.json").exists()
+)
+
 st.set_page_config(page_title="Prediksi Kekambuhan Tiroid", page_icon="🩺", layout="centered")
 st.title("Prediksi Kekambuhan Kanker Tiroid")
 st.caption("Demo machine learning untuk pembelajaran — bukan alat diagnosis medis.")
