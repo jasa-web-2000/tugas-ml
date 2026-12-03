@@ -1,114 +1,67 @@
 import streamlit as st
 import pandas as pd
+import pickle
 import numpy as np
-import joblib
-import json
-import sklearn
 
-# Set page configuration
-st.set_page_config(
-    page_title="Prediksi Kekambuhan Kanker Tiroid",
-    page_icon="🎗️",
-    layout="centered"
-)
-
-# Load files & model
+# Load model
 @st.cache_resource
-def load_assets():
-    model = joblib.load("best_model.joblib")
-    with open("options.json", "r") as f:
-        options = json.load(f)
-    with open("best_model_info.json", "r") as f:
-        model_info = json.load(f)
-    return model, options, model_info
+def load_model():
+    with open("best_thyroid_model.pkl", "rb") as f:
+        return pickle.load(f)
 
-try:
-    model, options, model_info = load_assets()
-    best_threshold = model_info.get("threshold", 0.5)
-    model_name = model_info.get("name", "Model")
-except Exception as e:
-    st.error("⚠️ **Terjadi Kesalahan Kompatibilitas Model**")
-    st.info(f"Versi scikit-learn saat ini: {sklearn.__version__}")
-    st.write("**Solusi:** Pastikan Anda menjalankan aplikasi Streamlit di dalam environment/lingkungan virtual yang sama dengan tempat model dilatih.")
-    st.code("pip install -U scikit-learn joblib", language="bash")
-    st.error(f"Detail Error: {e}")
-    st.stop()
+model = load_model()
 
-st.title("🎗️ Prediksi Kekambuhan Kanker Tiroid")
-st.write(f"Aplikasi ini menggunakan model terbaik hasil pelatihan: **{model_name}** dengan threshold optimal **{best_threshold:.3f}**.")
+# Judul Aplikasi
+st.set_page_config(page_title="Prediksi Kekambuhan Kanker Tiroid", layout="centered")
+st.title("🩺 Aplikasi Prediksi Kekambuhan Kanker Tiroid")
+st.write("Aplikasi ini menggunakan model **Decision Tree** untuk memprediksi probabilitas dan status kekambuhan kanker tiroid berdasarkan fitur klinis pasien.")
 
-st.markdown("---")
-st.subheader("Input Data Pasien")
+st.sidebar.header("Input Parameter Pasien")
 
-# Buat form input berdasarkan data unik dari options.json
-col1, col2 = st.columns(2)
+# Form Input berdasarkan fitur X
+age = st.sidebar.number_input("Umur (Age)", min_value=1, max_value=120, value=50, step=1)
+gender = st.sidebar.selectbox("Jenis Kelamin (Gender)", ["Female", "Male"])
+smoking = st.sidebar.selectbox("Merokok (Smoking)", ["No", "Yes"])
+hx_smoking = st.sidebar.selectbox("Riwayat Merokok (Hx Smoking)", ["No", "Yes"])
+hx_radiotherapy = st.sidebar.selectbox("Riwayat Radioterapi (Hx Radiotherapy)", ["No", "Yes"])
+thyroid_function = st.sidebar.selectbox("Fungsi Tiroid (Thyroid Function)", 
+    ["Euthyroid", "Clinical Hyperthyroid", "Clinical Hypothyroid", "Subclinical Hyperthyroid", "Subclinical Hypothyroid"])
+adenopathy = st.sidebar.selectbox("Adenopati (Adenopathy)", ["No", "Left", "Right", "Bilateral", "Extensive", "Posterior"])
+pathology = st.sidebar.selectbox("Patologi (Pathology)", ["Papillary", "Follicular", "Medullary", "Anaplastic"])
+risk = st.sidebar.selectbox("Risiko (Risk)", ["Low", "Intermediate", "High"])
+stage = st.sidebar.selectbox("Stadium (Stage)", ["I", "II", "III", "IVA", "IVB"])
 
-with col1:
-    age = st.number_input("Usia (Age)", min_value=1, max_value=100, value=35, step=1)
-    gender = st.selectbox("Jenis Kelamin (Gender)", options=options["Gender"])
-    smoking = st.selectbox("Merokok (Smoking)", options=options["Smoking"])
-    hx_smoking = st.selectbox("Riwayat Merokok (Hx Smoking)", options=options["Hx Smoking"])
-    hx_radiotherapy = st.selectbox("Riwayat Radioterapi (Hx Radiotherapy)", options=options["Hx Radiotherapy"])
+# Membuat DataFrame Input
+input_data = pd.DataFrame({
+    'Age': [age],
+    'Gender': [gender],
+    'Smoking': [smoking],
+    'Hx Smoking': [hx_smoking],
+    'Hx Radiotherapy': [hx_radiotherapy],
+    'Thyroid Function': [thyroid_function],
+    'Adenopathy': [adenopathy],
+    'Pathology': [pathology],
+    'Risk': [risk],
+    'Stage': [stage]
+})
 
-with col2:
-    thyroid_function = st.selectbox("Fungsi Tiroid (Thyroid Function)", options=options["Thyroid Function"])
-    adenopathy = st.selectbox("Limfadenopati (Adenopathy)", options=options["Adenopathy"])
-    pathology = st.selectbox("Patologi (Pathology)", options=options["Pathology"])
-    risk = st.selectbox("Faktor Risiko (Risk)", options=options["Risk"])
-    stage = st.selectbox("Stadium (Stage)", options=options["Stage"])
-    response = st.selectbox("Respons Terapi (Response)", options=options["Response"])
+st.subheader("Data Pasien Yang Dimasukkan:")
+st.write(input_data)
 
-# Hitung fitur tambahan (Feature Engineering)
-age_group = "Dewasa"
-if age <= 18:
-    age_group = "Anak_Remaja"
-elif age <= 40:
-    age_group = "Dewasa_Muda"
-elif age <= 60:
-    age_group = "Dewasa"
-else:
-    age_group = "Lansia"
-
-jumlah_faktor_risiko = (
-    (1 if smoking == "Yes" else 0) +
-    (1 if hx_smoking == "Yes" else 0) +
-    (1 if hx_radiotherapy == "Yes" else 0) +
-    (1 if adenopathy == "Yes" else 0)
-)
-
-# Gabungkan menjadi DataFrame
-input_data = pd.DataFrame([{
-    "Age": age,
-    "Gender": gender,
-    "Smoking": smoking,
-    "Hx Smoking": hx_smoking,
-    "Hx Radiotherapy": hx_radiotherapy,
-    "Thyroid Function": thyroid_function,
-    "Adenopathy": adenopathy,
-    "Pathology": pathology,
-    "Risk": risk,
-    "Stage": stage,
-    "Response": response,
-    "Age_Group": age_group,
-    "Jumlah_Faktor_Risiko": jumlah_faktor_risiko
-}])
-
-st.markdown("---")
-if st.button("Prediksi Kekambuhan", use_container_width=True):
-    # Melakukan prediksi probabilitas
-    proba = model.predict_proba(input_data)[0, 1]
-    prediction = 1 if proba >= best_threshold else 0
+if st.button("Prediksi Kekambuhan"):
+    # Melakukan prediksi
+    prediction = model.predict(input_data)[0]
+    prediction_proba = model.predict_proba(input_data)[0]
     
-    st.subheader("Hasil Prediksi:")
-    
-    # Menampilkan progress bar probabilitas
-    st.write(f"Probabilitas Kambuh: **{proba:.1%}** (Threshold keputusan: {best_threshold:.1%})")
-    st.progress(float(proba))
+    st.subheader("Hasil Analisis Model:")
     
     if prediction == 1:
-        st.error("⚠️ **Prediksi: Berisiko Kambuh (Recurred)**")
-        st.write("Pasien menunjukkan indikasi tinggi untuk mengalami kekambuhan kanker tiroid berdasarkan pola historis data model.")
+        st.error(f"🚨 **Hasil Prediksi:** Berpotensi **Kambuh (Recurred)** dengan keyakinan {prediction_proba[1]:.2%}.")
     else:
-        st.success("✅ **Prediksi: Tidak Berisiko Kambuh (Tidak / Remisi)**")
-        st.write("Pasien menunjukkan probabilitas rendah untuk kekambuhan kanker tiroid.")
+        st.success(f"✅ **Hasil Prediksi:** Diprediksi **Tidak Kambuh (No Recurrence)** dengan keyakinan {prediction_proba[0]:.2%}.")
+        
+    # Menampilkan visualisasi persentase
+    st.write(f"- Probabilitas Tidak Kambuh: {prediction_proba[0]:.2%}")
+    st.write(f"- Probabilitas Kambuh: {prediction_proba[1]:.2%}")
 
+st.info("Catatan: Aplikasi ini dibuat untuk tujuan edukasi dan pembelajaran model machine learning, bukan untuk diagnosis medis resmi.")
