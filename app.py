@@ -3,6 +3,7 @@ import pandas as pd
 import numpy as np
 import joblib
 import json
+import sklearn
 
 # Set page configuration
 st.set_page_config(
@@ -26,7 +27,11 @@ try:
     best_threshold = model_info.get("threshold", 0.5)
     model_name = model_info.get("name", "Model")
 except Exception as e:
-    st.error(f"Gagal memuat model atau konfigurasi. Pastikan file-file berikut ada di direktori kerja Anda: best_model.joblib, options.json, best_model_info.json. Error: {e}")
+    st.error("⚠️ **Terjadi Kesalahan Kompatibilitas Model**")
+    st.info(f"Versi scikit-learn saat ini: {sklearn.__version__}")
+    st.write("**Solusi:** Pastikan Anda menjalankan aplikasi Streamlit di dalam environment/lingkungan virtual yang sama dengan tempat model dilatih.")
+    st.code("pip install -U scikit-learn joblib", language="bash")
+    st.error(f"Detail Error: {e}")
     st.stop()
 
 st.title("🎗️ Prediksi Kekambuhan Kanker Tiroid")
