@@ -1,0 +1,49 @@
+{
+  "Smoking": [
+    "No",
+    "Yes"
+  ],
+  "Hx Smoking": [
+    "No",
+    "Yes"
+  ],
+  "Hx Radiotherapy": [
+    "No",
+    "Yes"
+  ],
+  "Adenopathy": [
+    "No",
+    "Yes"
+  ],
+  "Gender": [
+    "Female",
+    "Male"
+  ],
+  "Thyroid Function": [
+    "Euthyroid",
+    "Hyperthyroid",
+    "Hypothyroid"
+  ],
+  "Pathology": [
+    "Anaplastic",
+    "Follicular",
+    "Medullary",
+    "Papillary"
+  ],
+  "Response": [
+    "Complete",
+    "No Response",
+    "Partial"
+  ],
+  "Risk": [
+    "High",
+    "Intermediate",
+    "Low"
+  ],
+  "Stage": [
+    "I",
+    "II",
+    "III",
+    "IV"
+  ]
+}

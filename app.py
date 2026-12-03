@@ -8,8 +8,8 @@ st.set_page_config(page_title="Prediksi Kekambuhan Kanker Tiroid", page_icon="ðŸ
 
 @st.cache_resource
 def load_artifacts():
-    model = joblib.load("best_thyroid_pipeline")
-    with open("feature_schema.json") as f:
+    model = joblib.load("best_model.joblib")
+    with open("best_model_info.json") as f:
         info = json.load(f)
     with open("options.json") as f:
         options = json.load(f)
