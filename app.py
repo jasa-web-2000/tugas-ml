@@ -1,76 +1,75 @@
 import json
+
 import joblib
 import pandas as pd
 import streamlit as st
 
-import os
-from pathlib import Path
-
-BASE_DIR = Path(__file__).resolve().parent
-
-st.write("### DEBUG FILE")
-st.write("Lokasi app.py:", str(BASE_DIR))
-st.write("Daftar file:", os.listdir(BASE_DIR))
-
-st.write(
-    "Model tersedia:",
-    (BASE_DIR / "best_thyroid_pipeline.joblib").exists()
-)
-
-st.write(
-    "Schema tersedia:",
-    (BASE_DIR / "feature_schema.json").exists()
-)
-
-st.set_page_config(page_title="Prediksi Kekambuhan Tiroid", page_icon="🩺", layout="centered")
-st.title("Prediksi Kekambuhan Kanker Tiroid")
-st.caption("Demo machine learning untuk pembelajaran — bukan alat diagnosis medis.")
+st.set_page_config(page_title="Prediksi Kekambuhan Kanker Tiroid", page_icon="🩺")
 
 @st.cache_resource
 def load_artifacts():
-    model = joblib.load(BASE_DIR / "best_thyroid_pipeline.joblib")
-    with open(BASE_DIR / "feature_schema.json", "r", encoding="utf-8") as f:
-        schema = json.load(f)
-    return model, schema
+    model = joblib.load("best_thyroid_pipeline")
+    with open("feature_schema.json") as f:
+        info = json.load(f)
+    with open("options.json") as f:
+        options = json.load(f)
+    return model, info, options
 
-try:
-    model, schema = load_artifacts()
-except Exception as e:
-    st.error("Artefak model belum tersedia. Letakkan best_thyroid_pipeline.joblib dan feature_schema.json satu folder dengan app.py.")
-    st.stop()
+model, info, options = load_artifacts()
 
-st.info(f"Model yang digunakan: {schema['model_name']}")
+st.title("🩺 Prediksi Risiko Kekambuhan Kanker Tiroid")
+st.caption(f"Model: {info['name']} · Threshold keputusan: {info['threshold']:.3f}")
+st.warning(
+    "Aplikasi ini adalah **alat bantu eksplorasi akademik**, bukan alat diagnosis. "
+    "Keputusan klinis harus dilakukan oleh tenaga medis."
+)
 
-with st.form("prediction_form"):
-    values = {}
-    for feature in schema["features"]:
-        if feature in schema["numeric_features"]:
-            low = int(schema.get("age_min", 0))
-            high = int(schema.get("age_max", 100))
-            values[feature] = st.number_input(
-                feature, min_value=low, max_value=max(high, low + 1),
-                value=max(low, min(40, high)), step=1
-            )
-        else:
-            options = schema["categories"].get(feature, [])
-            if not options:
-                st.warning(f"Tidak ada pilihan kategori untuk {feature}; nilai default kosong digunakan.")
-                values[feature] = ""
-            else:
-                values[feature] = st.selectbox(feature, options)
 
-    submitted = st.form_submit_button("Prediksi")
+def build_features(inp: dict) -> pd.DataFrame:
+    """Harus identik dengan feature engineering di train.py."""
+    df = pd.DataFrame([inp])
+    df["Age_Group"] = pd.cut(df["Age"], bins=[0, 18, 40, 60, 100],
+                             labels=["Anak_Remaja", "Dewasa_Muda", "Dewasa", "Lansia"],
+                             include_lowest=True).astype(object).fillna("Tidak_Diketahui")
+    df["Jumlah_Faktor_Risiko"] = (
+        (df["Smoking"] == "Yes").astype(int)
+        + (df["Hx Smoking"] == "Yes").astype(int)
+        + (df["Hx Radiotherapy"] == "Yes").astype(int)
+        + (df["Adenopathy"] == "Yes").astype(int)
+    )
+    return df
+
+
+with st.form("form_pasien"):
+    col1, col2 = st.columns(2)
+    with col1:
+        age = st.number_input("Usia (tahun)", min_value=8, max_value=100, value=50)
+        gender = st.selectbox("Jenis kelamin", options["Gender"])
+        smoking = st.selectbox("Merokok saat ini", options["Smoking"])
+        hx_smoking = st.selectbox("Riwayat merokok", options["Hx Smoking"])
+        hx_rt = st.selectbox("Riwayat radioterapi", options["Hx Radiotherapy"])
+        adenopathy = st.selectbox("Pembesaran kelenjar getah bening (adenopati)", options["Adenopathy"])
+    with col2:
+        thyroid = st.selectbox("Fungsi tiroid", options["Thyroid Function"])
+        pathology = st.selectbox("Jenis patologi", options["Pathology"])
+        risk = st.selectbox("Tingkat risiko", options["Risk"])
+        stage = st.selectbox("Stadium", options["Stage"])
+        response = st.selectbox("Respons terhadap terapi", options["Response"])
+    submitted = st.form_submit_button("Hitung prediksi")
 
 if submitted:
-    input_df = pd.DataFrame([values], columns=schema["features"])
-    pred = int(model.predict(input_df)[0])
-    proba = model.predict_proba(input_df)[0]
+    inp = {
+        "Age": age, "Gender": gender, "Smoking": smoking, "Hx Smoking": hx_smoking,
+        "Hx Radiotherapy": hx_rt, "Thyroid Function": thyroid, "Adenopathy": adenopathy,
+        "Pathology": pathology, "Risk": risk, "Stage": stage, "Response": response,
+    }
+    X = build_features(inp)
+    prob = float(model.predict_proba(X)[0, 1])
+    label = prob >= info["threshold"]
 
-    if pred == 1:
-        st.error("Hasil model: Terprediksi kambuh (kelas 1)")
+    st.metric("Estimasi probabilitas kekambuhan", f"{prob:.1%}")
+    if label:
+        st.error("Model mengklasifikasikan pasien ini **berisiko kambuh** → perlu pemantauan lanjutan.")
     else:
-        st.success("Hasil model: Terprediksi tidak kambuh (kelas 0)")
-
-    st.write(f"Probabilitas tidak kambuh: **{proba[0]:.1%}**")
-    st.write(f"Probabilitas kambuh: **{proba[1]:.1%}**")
-    st.caption("Prediksi ini bersifat eksperimental dan tidak boleh dijadikan dasar diagnosis atau keputusan terapi.")
+        st.success("Model mengklasifikasikan pasien ini **berisiko rendah** menurut data historis.")
+    st.caption("Dataset memiliki ~10% kasus kambuh; probabilitas model cenderung rendah secara umum.")
