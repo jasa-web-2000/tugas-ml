@@ -6,35 +6,11 @@ import streamlit as st
 
 MODEL_PATH = Path(__file__).parent / "best_model.pkl"
 
-# Label tampilan (Bahasa Indonesia) -> nilai asli yang dipakai saat training
-GENDER_OPTIONS = {"Laki-laki": "Male", "Perempuan": "Female", "Lainnya": "Other"}
-MARRIED_OPTIONS = {"Sudah menikah": "Yes", "Belum menikah": "No"}
-WORK_OPTIONS = {
-    "Pegawai swasta": "Private",
-    "Wiraswasta": "Self-employed",
-    "Pegawai negeri": "Govt_job",
-    "Anak-anak": "children",
-    "Belum pernah bekerja": "Never_worked",
-}
-RESIDENCE_OPTIONS = {"Perkotaan": "Urban", "Pedesaan": "Rural"}
-SMOKING_OPTIONS = {
-    "Tidak pernah merokok": "never smoked",
-    "Mantan perokok": "formerly smoked",
-    "Perokok aktif": "smokes",
-    "Tidak diketahui": "Unknown",
-}
-YES_NO_OPTIONS = {"Tidak": 0, "Ya": 1}
-
-# Nilai metrik dari hasil evaluasi di notebook (test set)
-TEST_METRICS = {
-    "Accuracy": 0.8523,
-    "Precision": 0.1565,
-    "Recall": 0.46,
-    "F1-score": 0.2335,
-}
-
-
-st.set_page_config(page_title="Prediksi Risiko Stroke", page_icon="🩺", layout="centered")
+st.set_page_config(
+    page_title="Prediksi Risiko Stroke",
+    page_icon="🧠",
+    layout="centered",
+)
 
 
 @st.cache_resource
@@ -43,104 +19,143 @@ def load_model(path: Path):
         return pickle.load(f)
 
 
-def build_input_frame(values: dict) -> pd.DataFrame:
-    """Susun input dengan kolom dan urutan yang sama seperti data training."""
-    return pd.DataFrame([{
-        "gender": GENDER_OPTIONS[values["gender"]],
-        "age": values["age"],
-        "hypertension": YES_NO_OPTIONS[values["hypertension"]],
-        "heart_disease": YES_NO_OPTIONS[values["heart_disease"]],
-        "ever_married": MARRIED_OPTIONS[values["ever_married"]],
-        "work_type": WORK_OPTIONS[values["work_type"]],
-        "Residence_type": RESIDENCE_OPTIONS[values["residence"]],
-        "avg_glucose_level": values["glucose"],
-        # None akan diisi median oleh imputer di dalam pipeline
-        "bmi": None if values["bmi_unknown"] else values["bmi"],
-        "smoking_status": SMOKING_OPTIONS[values["smoking_status"]],
-    }])
+YA_TIDAK = {0: "Tidak", 1: "Ya"}
 
-
-# ---------- Sidebar ----------
-with st.sidebar:
-    st.header("Tentang model")
-    st.write("Model: **XGBoost** (sudah di-tuning dengan GridSearchCV).")
-    st.write("Skor pada test set:")
-    st.table(pd.DataFrame.from_dict(TEST_METRICS, orient="index", columns=["Skor"]).round(4))
-    st.caption(
-        "Data stroke sangat tidak seimbang, sehingga accuracy saja tidak cukup "
-        "untuk menilai model. Perhatikan juga recall dan F1-score."
-    )
-
-
-# ---------- Halaman utama ----------
-st.title("🩺 Prediksi Risiko Stroke")
-st.warning(
-    "Aplikasi ini hanya untuk tujuan edukasi dan **bukan pengganti diagnosis dokter**. "
-    "Konsultasikan kondisi kesehatan Anda ke tenaga medis."
+st.title("🧠 Prediksi Risiko Stroke")
+st.write(
+    "Masukkan data pasien di bawah ini. Model akan memperkirakan kemungkinan "
+    "pasien mengalami stroke berdasarkan data tersebut."
 )
 
-try:
-    model = load_model(MODEL_PATH)
-except FileNotFoundError:
-    st.error(f"File model tidak ditemukan: `{MODEL_PATH.name}`. Letakkan di folder yang sama dengan `app.py`.")
+if not MODEL_PATH.exists():
+    st.error(
+        f"File model `{MODEL_PATH.name}` tidak ditemukan. "
+        "Letakkan `best_model.pkl` di folder yang sama dengan `app.py`."
+    )
     st.stop()
 
-with st.form("form_prediksi"):
-    col1, col2 = st.columns(2)
+model = load_model(MODEL_PATH)
 
-    with col1:
-        gender = st.selectbox("Jenis kelamin", list(GENDER_OPTIONS.keys()))
-        age = st.number_input(
-            "Usia (tahun)", min_value=0.0, max_value=120.0, value=45.0, step=1.0,
-            help="Data training berkisar 0,08 sampai 82 tahun.",
-        )
-        hypertension = st.selectbox("Riwayat hipertensi", list(YES_NO_OPTIONS.keys()))
-        heart_disease = st.selectbox("Riwayat penyakit jantung", list(YES_NO_OPTIONS.keys()))
-        ever_married = st.selectbox("Status pernikahan", list(MARRIED_OPTIONS.keys()))
+st.subheader("Data Pasien")
 
-    with col2:
-        work_type = st.selectbox("Jenis pekerjaan", list(WORK_OPTIONS.keys()))
-        residence = st.selectbox("Tipe tempat tinggal", list(RESIDENCE_OPTIONS.keys()))
-        glucose = st.number_input(
-            "Rata-rata kadar glukosa (mg/dL)", min_value=0.0, max_value=400.0, value=100.0, step=1.0,
-            help="Data training berkisar 55 sampai 272 mg/dL.",
-        )
-        bmi_unknown = st.checkbox("BMI tidak diketahui")
-        bmi = st.number_input(
-            "BMI", min_value=10.0, max_value=100.0, value=28.0, step=0.1,
-            disabled=bmi_unknown,
-        )
-        smoking_status = st.selectbox("Status merokok", list(SMOKING_OPTIONS.keys()))
+col1, col2 = st.columns(2)
 
-    submitted = st.form_submit_button("Prediksi", type="primary", width="stretch")
-
-if submitted:
-    values = {
-        "gender": gender, "age": age, "hypertension": hypertension,
-        "heart_disease": heart_disease, "ever_married": ever_married,
-        "work_type": work_type, "residence": residence, "glucose": glucose,
-        "bmi": bmi, "bmi_unknown": bmi_unknown, "smoking_status": smoking_status,
-    }
-    input_df = build_input_frame(values)
-
-    prediction = model.predict(input_df)[0]
-    probability = float(model.predict_proba(input_df)[0][1])
-
-    st.divider()
-    st.subheader("Hasil prediksi")
-
-    if prediction == 1:
-        st.error("Model memprediksi pasien **berisiko stroke**.")
-    else:
-        st.success("Model memprediksi pasien **tidak berisiko stroke**.")
-
-    st.write(f"Probabilitas stroke menurut model: **{probability:.1%}**")
-    st.progress(min(max(probability, 0.0), 1.0))
-    st.caption(
-        "Probabilitas ini bukan peluang sebenarnya. Model dilatih dengan pembobotan kelas "
-        "agar pasien stroke tidak terabaikan, sehingga nilainya cenderung lebih tinggi "
-        "dari kenyataan. Gunakan hanya sebagai perbandingan relatif antar-input."
+with col1:
+    gender = st.selectbox("Jenis kelamin", ["Female", "Male", "Other"])
+    age = st.number_input("Usia (tahun)", min_value=0.0, max_value=120.0, value=40.0, step=1.0)
+    ever_married = st.selectbox("Pernah menikah?", ["Yes", "No"])
+    work_type = st.selectbox(
+        "Jenis pekerjaan",
+        ["Private", "Self-employed", "Govt_job", "children", "Never_worked"],
+        format_func=lambda x: {
+            "Private": "Swasta",
+            "Self-employed": "Wiraswasta",
+            "Govt_job": "Pegawai pemerintah",
+            "children": "Anak-anak",
+            "Never_worked": "Belum pernah bekerja",
+        }[x],
+    )
+    residence_type = st.selectbox(
+        "Tipe tempat tinggal",
+        ["Urban", "Rural"],
+        format_func=lambda x: {"Urban": "Perkotaan", "Rural": "Pedesaan"}[x],
     )
 
-    with st.expander("Lihat data yang dikirim ke model"):
-        st.dataframe(input_df, hide_index=True)
+with col2:
+    hypertension = st.selectbox("Hipertensi?", [0, 1], format_func=lambda x: YA_TIDAK[x])
+    heart_disease = st.selectbox("Penyakit jantung?", [0, 1], format_func=lambda x: YA_TIDAK[x])
+    avg_glucose_level = st.number_input(
+        "Rata-rata kadar glukosa (mg/dL)",
+        min_value=40.0,
+        max_value=350.0,
+        value=100.0,
+        step=0.1,
+    )
+    bmi_unknown = st.checkbox("BMI tidak diketahui")
+    bmi = st.number_input(
+        "BMI (kg/m²)",
+        min_value=5.0,
+        max_value=100.0,
+        value=25.0,
+        step=0.1,
+        disabled=bmi_unknown,
+    )
+    smoking_status = st.selectbox(
+        "Status merokok",
+        ["never smoked", "formerly smoked", "smokes", "Unknown"],
+        format_func=lambda x: {
+            "never smoked": "Tidak pernah merokok",
+            "formerly smoked": "Mantan perokok",
+            "smokes": "Perokok aktif",
+            "Unknown": "Tidak diketahui",
+        }[x],
+    )
+
+st.subheader("Pengaturan Prediksi")
+threshold = st.slider(
+    "Threshold klasifikasi",
+    min_value=0.05,
+    max_value=0.95,
+    value=0.50,
+    step=0.05,
+    help=(
+        "Pasien dianggap berisiko jika probabilitas stroke di atas nilai ini. "
+        "Menurunkan threshold akan menangkap lebih banyak kasus stroke, "
+        "tetapi juga menambah false alarm."
+    ),
+)
+
+if st.button("Prediksi", type="primary", use_container_width=True):
+    input_df = pd.DataFrame([{
+        "gender": gender,
+        "age": age,
+        "hypertension": hypertension,
+        "heart_disease": heart_disease,
+        "ever_married": ever_married,
+        "work_type": work_type,
+        "Residence_type": residence_type,
+        "avg_glucose_level": avg_glucose_level,
+        "bmi": None if bmi_unknown else bmi,
+        "smoking_status": smoking_status,
+    }])
+
+    try:
+        proba = float(model.predict_proba(input_df)[0, 1])
+    except Exception as e:
+        st.error(f"Gagal melakukan prediksi: {e}")
+        st.stop()
+
+    st.subheader("Hasil Prediksi")
+    st.metric("Probabilitas stroke", f"{proba * 100:.1f}%")
+    st.progress(min(max(proba, 0.0), 1.0))
+
+    if proba >= threshold:
+        st.warning(
+            "Model mengklasifikasikan pasien ini **berisiko stroke** "
+            f"(probabilitas {proba:.1%} ≥ threshold {threshold:.2f})."
+        )
+    else:
+        st.success(
+            "Model mengklasifikasikan pasien ini **tidak berisiko stroke** "
+            f"(probabilitas {proba:.1%} < threshold {threshold:.2f})."
+        )
+
+with st.expander("Performa model pada test set"):
+    st.markdown(
+        """
+| Model | Accuracy | Precision | Recall | F1-score |
+|---|---|---|---|---|
+| Random Forest (terpilih) | 0.8523 | 0.1976 | 0.66 | 0.3041 |
+| XGBoost | 0.8523 | 0.1565 | 0.46 | 0.2335 |
+| SVM | 0.7162 | 0.1250 | 0.80 | 0.2162 |
+        """
+    )
+    st.caption(
+        "Dataset sangat tidak seimbang (sekitar 4,9% pasien stroke), "
+        "sehingga F1-score rendah adalah hal yang wajar pada kasus ini."
+    )
+
+st.info(
+    "⚠️ Aplikasi ini hanya untuk tujuan edukasi dan **bukan alat diagnosis medis**. "
+    "Konsultasikan kondisi kesehatan Anda dengan tenaga medis profesional."
+)

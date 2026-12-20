@@ -1,5 +1,13 @@
-streamlit==1.68.0
-scikit-learn==1.9.1
-xgboost==3.4.1
-pandas==3.0.6
-numpy==2.5.4
+# Aplikasi Streamlit
+streamlit>=1.37
+
+# Data dan preprocessing
+pandas>=2.0
+numpy>=1.24
+
+# Model (scikit-learn wajib sama versinya dengan saat training di notebook,
+# karena best_model.pkl berisi pipeline sklearn)
+scikit-learn==1.5.2
+
+# Dibutuhkan jika model yang dimuat berbasis XGBoost
+xgboost>=2.0
